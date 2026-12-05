@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <script>
+        // The theme choice, set before the page paints: the cs-theme cookie, then localStorage, and dark when neither
+        // holds one. The cookie is scoped to .codesense.dev, so the portal and this site share it.
+        try
+        {
+            const stored = document.cookie.split('; ').find(c => c.startsWith('cs-theme='))?.split('=')[1] ?? localStorage.getItem('cs-theme');
+            if (stored === 'light') document.documentElement.dataset.theme = 'light';
+        }
+        catch
+        {
+            // Storage is blocked: the page stays dark
+        }
+
+        // The stage the page is served from, on pre and local only, which the header shows after the name
+        // (pages-base.css). Pre and prod serve the same files, so the host tells them apart, as on the product sites
+        // (stage.ts in the portal). No variables: a classic script's would be the page's globals.
+        if (location.hostname.startsWith('pre.')) document.documentElement.dataset.stage = 'pre';
+        else if (location.hostname.endsWith('.local')) document.documentElement.dataset.stage = 'local';
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Refund Policy — Codesense</title>
+    <meta name="description" content="When a payment for a Codesense license can be refunded, and how to ask for it. It applies to every Codesense product bought in the portal." />
+    <link rel="canonical" href="https://codesense.dev/refunds/" />
+    <meta property="og:title" content="Refund Policy — Codesense" />
+    <meta property="og:description" content="When a payment for a Codesense license can be refunded, and how to ask for it. It applies to every Codesense product bought in the portal." />
+    <meta property="og:url" content="https://codesense.dev/refunds/" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/assets/favicon.ico" />
+    <link rel="preload" href="/assets/fonts/Audiowide-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/assets/css/relayout.css" />
+    <link rel="stylesheet" href="/assets/css/pages-base.css" />
+    <link rel="stylesheet" href="/assets/css/brand.css" />
+    <link rel="stylesheet" href="/assets/css/home.css" />
+    <script type="module" src="/assets/js/home.js"></script>
+    <script defer src="/assets/js/analytics.js"></script>
+</head>
+<body class="rl-column page-legal">
+    <nav class="nav">
+        <div class="nav-inner rl-row rl-nowrap rl-justify-between">
+            <a href="/" class="nav-logo">
+                <img src="/assets/images/codesense-mark.svg" alt="" class="nav-logo-mark" />
+                <span class="nav-logo-word" translate="no"><span class="nav-logo-code">Code</span><span class="nav-logo-sense">sense</span></span>
+            </a>
+            <div class="rl-row rl-nowrap rl-gap-l rl-align-center">
+                <a href="https://my-pre.codesense.dev" class="nav-portal" aria-label="Customer portal" target="_blank" rel="noopener noreferrer"><span class="nav-link-long">Customer portal</span><span class="nav-link-short">Portal</span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></a>
+                <button type="button" class="theme-btn" aria-label="Toggle theme" title="Toggle theme">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,16.37a86.4,86.4,0,0,1,16,3V212.67a86.4,86.4,0,0,1-16,3Zm32,9.26a87.81,87.81,0,0,1,16,10.54V195.83a87.81,87.81,0,0,1-16,10.54ZM40,128a88.11,88.11,0,0,1,80-87.63V215.63A88.11,88.11,0,0,1,40,128Zm160,50.54V77.46a87.82,87.82,0,0,1,0,101.08Z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container rl-column rl-gap-2xl rl-padding-2xl">
+            <md-html><h1>Refund Policy</h1>
+<p>Copyright © 2026 Codesense LLC</p>
+<p>Effective date: September 12, 2026</p>
+<p>This policy applies to payments for licenses made through the Codesense portal, for any Codesense
+product. It forms part of the <a href="/terms/">Terms of Service</a>.</p>
+
+<h2>Refunds within 14 days</h2>
+<p><strong>If no license key has been issued under a license since your most recent payment for it, you can
+have that payment refunded in full within 14 days of the payment.</strong> This applies to a first purchase
+and to a renewal alike.</p>
+<p>Email <a href="mailto:billing@codesense.dev">billing@codesense.dev</a>. Once the refund is made, the license is
+treated as though that payment had never been made: a refunded purchase ends the license, and a
+refunded renewal leaves it as though you had cancelled before the renewal.</p>
+<ul>
+<li><strong>A key that was issued and then archived still counts as issued.</strong> Archiving removes a key from
+your list; it does not withdraw it.</li>
+<li><strong>Keys issued by people you shared the license with, or delegated access to, count too.</strong></li>
+<li><strong>Each license is judged on its own</strong>, not your account as a whole.</li>
+</ul>
+<p>The condition exists because a license key, once issued, cannot be withdrawn. Until one has been,
+nothing has left our hands, and a refund puts both sides back where they started.</p>
+<p>If you are not sure whether a key has been issued, ask — the portal records every one, and we will
+tell you either way.</p>
+
+<h2>Refunds made any other way</h2>
+<p>Paddle is the Merchant of Record for our sales. They are the seller on your statement, they handle
+payment disputes, and they may issue a refund at their own discretion, independently of this policy.
+Consumers in some countries also have cancellation rights that no policy can remove; where those
+apply, they apply.</p>
+<p><strong>Where a payment is refunded for any reason, the license is treated as though that payment had
+never been made, and keys issued under it since that payment no longer carry any right to use the
+software.</strong> What that means for a particular product is set out in its license.</p>
+
+<h2>Cancelling a subscription</h2>
+<p>You can cancel renewal at any time from the portal. Cancellation takes effect <strong>at the end of the
+period you have already paid for</strong> — you keep the license, and the ability to issue keys, for every
+day of that term, and no further charge is made.</p>
+
+<h2>Billing errors</h2>
+<p>Contact <a href="mailto:billing@codesense.dev">billing@codesense.dev</a> if:</p>
+<ul>
+<li>you were charged twice, or charged after cancelling</li>
+<li>you bought the wrong tier or the wrong quantity</li>
+</ul>
+<p>We will put those right, whatever the rest of this policy says.</p>
+<p>If you are unsure which license you need, ask us before you buy.</p>
+
+<h2>Changes to this policy</h2>
+<p>We may update this page. The version that applies to a payment is the one published on the date of
+that payment.</p>
+
+<p><strong>Codesense LLC</strong>
+Plano, Texas, United States
+<a href="mailto:billing@codesense.dev">billing@codesense.dev</a></p>
+<p>See also: <a href="/terms/">Terms of Service</a> · <a href="/privacy/">Privacy Policy</a></p>
+</md-html>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-columns">
+            <div class="rl-grid rl-grid-fit-m rl-gap-xl">
+                <div class="rl-column rl-gap-s">
+                    <a href="/" class="footer-logo">
+                        <img src="/assets/images/codesense-mark.svg" alt="" class="footer-logo-mark" />
+                        <span class="footer-logo-word" translate="no">Codesense</span>
+                    </a>
+                </div>
+                <div class="rl-column rl-gap-s">
+                    <span class="footer-heading">Products</span>
+                    <div class="rl-column rl-gap-m footer-links">
+                        <a href="https://pre.lpdf.io/" target="_blank" rel="noopener noreferrer">Lpdf</a>
+                        <a href="https://pre.conseal.dev/" target="_blank" rel="noopener noreferrer">Conseal</a>
+                        <a href="https://pre.relayout.net/" target="_blank" rel="noopener noreferrer">Relayout</a>
+                    </div>
+                </div>
+                <div class="rl-column rl-gap-s">
+                    <span class="footer-heading">Legal</span>
+                    <div class="rl-column rl-gap-m footer-links">
+                        <a href="/terms/">Terms of Service</a>
+                        <a href="/privacy/">Privacy Policy</a>
+                        <a href="/refunds/">Refund Policy</a>
+                    </div>
+                </div>
+                <div class="rl-column rl-gap-s">
+                    <span class="footer-heading">Company</span>
+                    <div class="rl-column rl-gap-m footer-links">
+                        <a href="https://my-pre.codesense.dev" target="_blank" rel="noopener noreferrer">Customer portal</a>
+                        <a href="mailto:support@codesense.dev">Contact us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-baseline">
+            <p class="footer-copy">© 2026 Codesense LLC</p>
+        </div>
+    </footer>
+</body>
+</html>
